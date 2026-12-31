@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar', { currentPage: 'dashboard' }) %>
+
+  <main class="container">
+    <h1>Student Dashboard</h1>
+    <p>Here is a quick summary of your students.</p>
+
+    <section class="cards">
+      <div class="card">
+        <h2>Total students</h2>
+        <p class="number"><%= totalStudents %></p>
+      </div>
+      <div class="card">
+        <h2>Fees paid</h2>
+        <p class="number"><%= paidCount %></p>
+      </div>
+      <div class="card">
+        <h2>Fees pending</h2>
+        <p class="number"><%= pendingCount %></p>
+      </div>
+    </section>
+
+    <p><a class="button" href="/students">View all students</a></p>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

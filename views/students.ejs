@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar', { currentPage: 'students' }) %>
+
+  <main class="container">
+    <h1>Students</h1>
+
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Course</th>
+          <th>Age</th>
+          <th>Marks</th>
+          <th>Performance</th>
+          <th>Fees status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% students.forEach(function(student) { %>
+          <tr>
+            <td><%= student.id %></td>
+            <td><a href="/students/<%= student.id %>"><%= student.name %></a></td>
+            <td><%= student.course %></td>
+            <td><%= student.age %></td>
+            <td><%= student.marks %></td>
+            <td>
+              <% if (student.marks >= 80) { %>
+                Excellent
+              <% } else if (student.marks >= 50) { %>
+                Average
+              <% } else { %>
+                Needs Improvement
+              <% } %>
+            </td>
+            <td>
+              <% if (student.feesPaid) { %>
+                Paid
+              <% } else { %>
+                Pending
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

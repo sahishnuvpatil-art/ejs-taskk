@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Details</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar', { currentPage: 'students' }) %>
+
+  <main class="container">
+    <h1><%= student.name %></h1>
+    <section class="card details">
+      <p><strong>Student ID:</strong> <%= student.id %></p>
+      <p><strong>Name:</strong> <%= student.name %></p>
+      <p><strong>Course:</strong> <%= student.course %></p>
+      <p><strong>Age:</strong> <%= student.age %></p>
+      <p><strong>Marks:</strong> <%= student.marks %></p>
+      <p><strong>Performance:</strong>
+        <% if (student.marks >= 80) { %>
+          Excellent
+        <% } else if (student.marks >= 50) { %>
+          Average
+        <% } else { %>
+          Needs Improvement
+        <% } %>
+      </p>
+      <p><strong>Fees:</strong>
+        <% if (student.feesPaid) { %>
+          Paid
+        <% } else { %>
+          Pending
+        <% } %>
+      </p>
+    </section>
+    
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
